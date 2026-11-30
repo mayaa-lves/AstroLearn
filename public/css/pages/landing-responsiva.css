@@ -99,3 +99,9 @@ section[id]{scroll-margin-top:110px}.paint-scene{max-width:100%}
  .faq-section #faqMascot{width:clamp(220px,66vw,260px);max-width:100%;margin:0 auto}
  .faq-section .faq-list summary{font-size:15px;line-height:1.5;min-height:48px}
 }
+
+/* A margem pertence ao conteúdo, não ao fundo da seção.
+   Evita que .shell deixe uma faixa branca à direita no celular. */
+#como-funciona.journey-section{box-sizing:border-box;width:100%;max-width:none;margin-inline:0;padding-inline:0}
+#como-funciona>.journey-stage{box-sizing:border-box;width:100%;max-width:none}
+#como-funciona .journey-inner.shell{margin-inline:auto}

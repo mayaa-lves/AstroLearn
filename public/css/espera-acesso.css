@@ -1,0 +1,61 @@
+/* Cena própria de acesso: o GIF contém oito poses reais de caminhada. */
+html.auth-wait-open{overflow:hidden!important}
+#astroAuthWait.auth-wait{box-sizing:border-box;position:fixed;inset:0;width:100vw!important;max-width:none!important;height:100dvh;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 80% 25%,#e8dcfb,transparent 45%),radial-gradient(ellipse at 8% 85%,#fde1d9,transparent 42%),#fcf8fd!important;color:#39234e;font-family:Astro,Arial,sans-serif;box-shadow:none!important;backdrop-filter:none!important}
+#astroAuthWait::backdrop{background:#faf5fc}
+#astroAuthWait .auth-wait-scene{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;width:min(100%,1000px);margin:auto;padding:32px 24px max(24px,env(safe-area-inset-bottom));text-align:center}
+#astroAuthWait .auth-wait-brand{display:block;flex-shrink:0;width:174px;height:40px;object-fit:contain;margin-bottom:clamp(24px,5vh,50px)}
+#astroAuthWait .auth-wait-copy{position:relative;z-index:2;width:100%;max-width:620px}
+#astroAuthWait .auth-wait-eyebrow{margin:0 0 12px;color:#8c5db0;font-size:11px;line-height:1.5;letter-spacing:.16em;font-weight:600}
+#astroAuthWait h1{margin:0 0 14px;font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.7px;overflow-wrap:break-word;color:#3c2054}
+#astroAuthWait #authWaitStatus{margin:0;min-height:3em;font-size:15px;line-height:1.6;color:#785c8b;overflow-wrap:break-word}
+#astroAuthWait .auth-wait-sky{position:relative;isolation:isolate;flex-shrink:0;width:100%;height:290px;margin:8px 0 14px}
+#astroAuthWait .auth-wait-track{position:absolute;inset:0;overflow:hidden;contain:layout paint;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#astroAuthWait .auth-wait-walker{position:absolute;display:block;width:220px;height:220px;top:58px;left:calc(50% - 110px);animation:auth-access-cross 8s linear infinite;will-change:left}
+#astroAuthWait .auth-wait-walker img{display:block;width:100%;height:100%;object-fit:contain;animation:auth-access-turn 8s steps(1,end) infinite;filter:drop-shadow(0 8px 8px #5d37751c);pointer-events:none}
+/* Parte do centro, sai pela direita, atravessa para a esquerda e volta. */
+@keyframes auth-access-cross{0%{left:calc(50% - 110px)}25%{left:100%}75%{left:-220px}100%{left:calc(50% - 110px)}}
+@keyframes auth-access-turn{0%{transform:scaleX(1)}25%{transform:scaleX(-1)}75%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+#astroAuthWait .auth-wait-path{position:absolute;z-index:-1;bottom:10px;left:5%;right:5%;height:18px;border-top:1px solid #d9c4e7;border-radius:50%;background:radial-gradient(ellipse,#cbb0de20,transparent 70%)}
+#astroAuthWait .auth-wait-planet{position:absolute;left:8%;top:24px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e2cfed,#aa83c3 72%);box-shadow:inset -6px -4px 0 #77509122;animation:auth-access-float 5s ease-in-out infinite}
+#astroAuthWait .auth-wait-planet::after{content:'';position:absolute;inset:12px -12px;border:2px solid #c8a6dc;border-radius:50%;transform:rotate(-25deg)}
+#astroAuthWait .auth-wait-ring{position:absolute;right:9%;top:65px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 25% 20%,#fce1b5,#deb483 85%);animation:auth-access-float 7s ease-in-out -2s infinite}
+#astroAuthWait .auth-wait-star{position:absolute;color:#b996cf;font-size:24px;line-height:1;animation:auth-access-glow 4s ease-in-out infinite;pointer-events:none}
+#astroAuthWait .star-one{left:29%;top:25px;font-size:16px;animation-delay:-1s}
+#astroAuthWait .star-two{right:26%;top:4px;animation-delay:-2s}
+#astroAuthWait .star-three{right:12%;bottom:70px;font-size:14px}
+@keyframes auth-access-float{50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes auth-access-glow{50%{opacity:.35;transform:scale(.8)}}
+#astroAuthWait .auth-wait-bottom{display:flex;flex-direction:column;align-items:center;gap:12px}
+#astroAuthWait .auth-wait-bottom>p{max-width:400px;margin:0;color:#8b719b;font-size:13px;line-height:1.6}
+#astroAuthWait .auth-wait-dots{display:flex;gap:7px;align-items:center;height:12px}
+#astroAuthWait .auth-wait-dots i{width:5px;height:5px;background:#ac82c6;border-radius:50%;animation:auth-access-glow 1.5s ease-in-out infinite}
+#astroAuthWait .auth-wait-dots i:nth-child(2){animation-delay:.2s}#astroAuthWait .auth-wait-dots i:nth-child(3){animation-delay:.4s}
+#astroAuthWait .auth-wait-pause{min-height:44px;padding:9px 14px;border:1px solid #d4bce2;border-radius:12px;color:#75538c;background:#fff8;font:12px/1.4 Astro,Arial,sans-serif;cursor:pointer}
+#astroAuthWait .auth-wait-pause:focus-visible{outline:3px solid #9667b6;outline-offset:3px}
+#astroAuthWait [hidden]{display:none!important}
+#astroAuthWait.is-paused .auth-wait-walker{animation:none;left:calc(50% - 110px)}
+#astroAuthWait.is-paused .auth-wait-walker img{animation:none;transform:none}
+#astroAuthWait.is-paused :is(.auth-wait-star,.auth-wait-planet,.auth-wait-ring,.auth-wait-dots i){animation:none}
+@media(max-width:600px){
+ #astroAuthWait .auth-wait-scene{padding:24px 18px max(20px,env(safe-area-inset-bottom))}
+ #astroAuthWait .auth-wait-brand{width:150px;height:36px;margin-bottom:30px}
+ #astroAuthWait h1{font-size:30px;max-width:340px;margin-inline:auto}
+ #astroAuthWait #authWaitStatus{font-size:14px;min-height:4.8em}
+ #astroAuthWait .auth-wait-eyebrow{font-size:10px;letter-spacing:.12em}
+ #astroAuthWait .auth-wait-sky{height:260px;margin:0 0 10px;width:calc(100% + 36px)}
+ #astroAuthWait .auth-wait-walker{top:36px}
+ #astroAuthWait .auth-wait-planet{left:12%;width:30px;height:30px;top:10px}
+ #astroAuthWait .auth-wait-ring{right:12%;top:45px;width:22px;height:22px}
+ #astroAuthWait .auth-wait-bottom>p{font-size:12px}
+}
+@media(max-height:620px){
+ #astroAuthWait .auth-wait-scene{padding-block:16px}
+ #astroAuthWait .auth-wait-brand{margin-bottom:14px}
+ #astroAuthWait .auth-wait-sky{height:220px}
+ #astroAuthWait .auth-wait-walker{top:0}
+ #astroAuthWait #authWaitStatus{min-height:0}
+ #astroAuthWait .auth-wait-eyebrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){#astroAuthWait *{animation:none!important}#astroAuthWait .auth-wait-walker{left:calc(50% - 110px)}}
+html[data-visual-style=pixel] #astroAuthWait .auth-wait-pause{border-radius:4px;box-shadow:2px 2px 0 #c9b0db}
+html[data-visual-style=pixel] #astroAuthWait .auth-wait-dots i{border-radius:0}
