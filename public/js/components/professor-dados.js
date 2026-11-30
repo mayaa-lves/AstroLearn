@@ -1,5 +1,7 @@
 /* Adaptador da interface para o backend real. Sem dados escolares de exemplo. */
 (() => {
+  // Este adaptador usa a API real; remove o aviso antigo para leitores de tela.
+  document.getElementById("frontend-local-banner")?.remove();
   const ready = import("../services/conexao.js");
   const call = async (path, method = "GET", data) => {
     const c = await ready;

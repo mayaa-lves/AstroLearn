@@ -298,3 +298,12 @@ body[data-page="student"] .history-activities {
     padding: 12px;
   }
 }
+
+/* Mais respiro no acompanhamento individual, sem alterar médias ou gráficos. */
+body[data-page="student"] #content{display:flex;flex-direction:column;gap:22px}
+body[data-page="student"] #content>.stats{margin-bottom:0}
+body[data-page="student"] #content .panel{padding:30px 32px!important}
+body[data-page="student"] #content .panel h2{margin-bottom:22px}
+body[data-page="student"] #content .panel :is(th,td){padding:15px 16px}
+body[data-page="student"] #content .two-columns{gap:22px}
+@media(max-width:700px){body[data-page="student"] #content{gap:18px}body[data-page="student"] #content .panel{padding:24px 20px!important}body[data-page="student"] #content .panel :is(th,td){padding:14px 12px}}

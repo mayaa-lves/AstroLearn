@@ -50,7 +50,10 @@
  function finish(){
   if(done)return;done=true;const wasFocused=layer.contains(document.activeElement);clearTimeout(quietTimer);clearTimeout(moveTimer);clearTimeout(slowTimer);clearTimeout(limit);clearInterval(corners);for(const t of effects)clearTimeout(t);cancelAnimationFrame(pointerFrame);observer.disconnect();window.removeEventListener('astrolearn:request',request);layer.removeEventListener('pointermove',pointer);root.classList.remove('astro-page-loading','astro-teacher-loading');layer.remove();if(wasFocused)document.getElementById('main')?.focus({preventScroll:true});window.dispatchEvent(new Event('astrolearn:page-ready'));
  }
- more.onclick=finish;window.addEventListener('astrolearn:request',request);for(const [id,info]of window.__astroLoadingRequests||[])if(info.metodo==='GET'&&primary(info.path)){sawPrimary=true;pending.add(id);}
+ more.onclick=finish;window.addEventListener('astrolearn:request',request);
+ // Uma consulta rápida pode ter acabado antes de este script deferido iniciar.
+ for(const path of window.__astroLoadingSeenRequests||[])if(primary(path))sawPrimary=true;
+ for(const [id,info]of window.__astroLoadingRequests||[])if(info.metodo==='GET'&&primary(info.path)){sawPrimary=true;pending.add(id);}
  const corners=setInterval(()=>{if(motion()&&lit<5)moveMascot();},2600);
  const slowTimer=setTimeout(()=>{if(done)return;message.textContent='A conexão está demorando um pouco.';more.hidden=false;},3000);
  const limit=setTimeout(finish,7000);

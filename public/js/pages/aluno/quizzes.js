@@ -19,15 +19,17 @@ function rememberResult(){try{const rows=recentResults().filter(row=>row.id!==qu
 async function catalog(){
  if(busy)return;busy=true;show('sqLoading');notice();
  try{
-  const data=await listStudentQuizzes();const list=$('sqQuizList');list.replaceChildren();$('sqCount').textContent=data.quizzes.length+(data.quizzes.length===1?' quiz disponível':' quizzes disponíveis');
+  const data=await listStudentQuizzes(recentResults());const list=$('sqQuizList');list.replaceChildren();$('sqCount').textContent=data.quizzes.length+(data.quizzes.length===1?' quiz':' quizzes');
   for(const item of data.quizzes){
    const card=make('article','','sq-card sq-catalog-card'),copy=make('div'),art=make('div','','sq-planet-thumb');art.setAttribute('aria-hidden','true');copy.append(make('span',item.tipo==='avaliativo'?'Avaliação':'Treino','sq-available'),make('h2',item.titulo));
    const details=[];const questionCount=item.total_questions??item.total_perguntas;if(Number.isInteger(questionCount)&&questionCount>0)details.push(questionCount+' questões');if(Number.isInteger(item.duracao_minutos)&&item.duracao_minutos>0)details.push('Até '+item.duracao_minutos+' minutos');if(details.length)copy.append(make('p',details.join(' · ')));
-   card.append(art,copy,btn('Começar →',()=>openQuiz(item.id),'sq-primary'));list.append(card);
+   const progress=make('div','','sq-card-progress');
+   progress.append(make('span',item.inProgress?'Em andamento':item.completed?'Concluído':item.statusKnown?'Disponível':'Situação indisponível','sq-completion'));
+   if(item.completed){const grade=make('strong',item.score===null?'Nota indisponível':new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(item.score)+' / 10','sq-card-grade');grade.setAttribute('aria-label',item.score===null?'Nota indisponível':'Nota '+item.score+' de 10');progress.append(grade);}
+   card.dataset.completed=String(item.completed===true);copy.append(progress);
+   card.append(art,copy,btn(item.inProgress?'Continuar':item.completed?'Ver resultado':'Começar',()=>openQuiz(item.id),'sq-primary'));list.append(card);
   }
   if(!data.quizzes.length)list.append(make('p',data.hasRoom?'Nenhum quiz disponível por enquanto. Assim que o professor publicar, ele aparecerá aqui.':'Entre em uma turma para receber os quizzes do seu professor.','sq-empty'));
-  const recent=recentResults().filter(row=>row.roomId===data.roomId&&!data.quizzes.some(q=>q.id===row.id));
-  if(recent.length){const heading=make('h2','Resultados desta sessão');heading.style.gridColumn='1 / -1';list.append(heading);for(const row of recent){const card=make('article','','sq-card sq-catalog-card');card.append(make('div','','sq-planet-thumb'),make('h2',row.title),btn('Ver resultado',()=>openQuiz(row.id),'sq-secondary'));list.append(card);}}
   show('sqCatalog');
  }catch(e){show('sqCatalog');$('sqCount').textContent='';$('sqQuizList').replaceChildren(make('p','Não foi possível carregar os quizzes. Use Atualizar para tentar novamente.','sq-empty'));notice(e.message,true);}
  finally{busy=false;}

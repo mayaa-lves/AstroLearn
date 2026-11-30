@@ -1,6 +1,7 @@
 import {sessaoObrigatoria} from '../../services/conexao.js';
 import {newDraft,newQuestion,restoreDraft,validateQuestions,validateSettings,LETTERS,normalizeQuestions} from '../../services/quizzes-modelo.js';
 import {generateQuiz,publishQuiz,publicationEnabled,loadQuizRoom,getTeacherQuiz} from '../../services/quizzes-professor.js';
+import {showQuizGenerationProgress} from '../../components/quiz-geracao-progresso.js';
 import {generationRequest} from '../../services/quizzes-modelo.js';
 const account=sessaoObrigatoria('professor');
 const room=new URLSearchParams(location.search).get('sala');
@@ -70,7 +71,7 @@ $('aiTab').addEventListener('click',()=>{$('aiTheme').focus();});
 $('openGenerator').addEventListener('click',()=>{preparing=true;render();$('aiTheme').focus();});
 $('resumeEditor').addEventListener('click',()=>{preparing=false;render();});
 $('generateForm').addEventListener('submit',async event=>{
- event.preventDefault();if(busy)return;message();let generationHint=0;
+ event.preventDefault();if(busy)return;message();let generationHint=0,finishProgress=()=>{};
  try{
   const themeSnapshot=$('aiTheme').value.trim();
   const request=generationRequest({theme:$('aiTheme').value,year:$('aiYear').value,instructions:$('aiInstructions').value,quantity:Number($('aiQuantity').value),difficulty:$('aiDifficulty').value});
@@ -78,12 +79,13 @@ $('generateForm').addEventListener('submit',async event=>{
   busy=true;$('generateButton').disabled=true;$('generateButton').textContent='Gerando questões…';$('manualTab').disabled=true;$('resumeEditor').disabled=true;$('saveDraft').disabled=true;$('exportDraft').disabled=true;$('nextStep').disabled=true;$('generateForm').setAttribute('aria-busy','true');render();
   
   generationHint=setTimeout(()=>message('A IA ainda está trabalhando. Se estiver sobrecarregada, fará até duas novas tentativas.'),9000);
+  finishProgress=showQuizGenerationProgress();
   const generated=await generateQuiz(request);clearTimeout(generationHint);
   if(generated.length!==request.quantidade)throw Error('A IA retornou uma quantidade diferente da solicitada. Tente gerar novamente.');
   if(draft.questions.length===1&&isBlankQuestion(draft.questions[0]))draft.questions=[];
   active=draft.questions.length;draft.questions.push(...generated);draft.difficulty=request.dificuldade;if(!draft.title)draft.title=themeSnapshot.slice(0,180);preparing=false;change();syncMeta();message('Questões geradas. Revise o conteúdo e os gabaritos antes de publicar.');
  }catch(e){message(e.message,true);}
- finally{clearTimeout(generationHint);busy=false;$('generateButton').disabled=false;$('generateButton').textContent='✧ Gerar questões';for(const id of ['manualTab','resumeEditor','saveDraft','exportDraft','nextStep'])$(id).disabled=false;$('generateForm').setAttribute('aria-busy','false');render();}
+ finally{finishProgress();clearTimeout(generationHint);busy=false;$('generateButton').disabled=false;$('generateButton').textContent='✧ Gerar questões';for(const id of ['manualTab','resumeEditor','saveDraft','exportDraft','nextStep'])$(id).disabled=false;$('generateForm').setAttribute('aria-busy','false');render();}
 });
 for(const [id,key]of [['quizWeight','weight'],['quizOpens','opens_at'],['quizCloses','closes_at']])$(id).addEventListener('input',()=>{draft[key]=key==='weight'?Number($(id).value):$(id).value;change();});
 $('quizPeriod').addEventListener('change',()=>{draft.period_id=$('quizPeriod').value;change();});

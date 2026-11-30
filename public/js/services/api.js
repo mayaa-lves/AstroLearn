@@ -4,7 +4,15 @@ function avisarCarregamento(phase,id,path,metodo){
   if(typeof window!=='undefined'){
     // A consulta pode começar antes de o script deferido montar o carregador.
     const active=window.__astroLoadingRequests||(window.__astroLoadingRequests=new Map());
-    if(phase==='start')active.set(id,{path,metodo});else active.delete(id);
+    if(phase==='start'){
+      active.set(id,{path,metodo});
+      // Guarda somente o caminho público: o carregador deferido pode iniciar
+      // depois de a consulta terminar. Não armazena token nem resposta.
+      if(metodo==='GET'){
+        const seen=window.__astroLoadingSeenRequests||(window.__astroLoadingSeenRequests=new Set());
+        seen.add(path);
+      }
+    }else active.delete(id);
     window.dispatchEvent(new CustomEvent('astrolearn:request',{detail:{phase,id,path,metodo}}));
   }
 }
@@ -48,10 +56,13 @@ export async function solicitar(caminho, {
   const cancelar = () => controle.abort();
   let expirou = false;
 
+  // Só a geração por IA precisa acomodar as tentativas feitas pelo back.
+  const limiteMaximoMs = metodo === 'POST' && url.pathname === '/api/professor/gemini/gerar-quiz'
+    ? 90000 : 60000;
   const timer = setTimeout(() => {
     expirou = true;
     controle.abort();
-  }, Number.isFinite(tempoLimiteMs)&&tempoLimiteMs>=1000&&tempoLimiteMs<=60000?tempoLimiteMs:CONFIG.tempoLimiteMs);
+  }, Number.isFinite(tempoLimiteMs)&&tempoLimiteMs>=1000&&tempoLimiteMs<=limiteMaximoMs?tempoLimiteMs:CONFIG.tempoLimiteMs);
 
   if (sinal?.aborted) cancelar();
 

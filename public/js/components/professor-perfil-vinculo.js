@@ -1,7 +1,9 @@
+import {initRepresentativeAvatars} from './professor-avatares-ilustrativos.js';
 import {sessaoObrigatoria} from '../services/conexao.js';
 import {ids,lerET} from '../services/avatar-conta.js';
 if(location.pathname.includes('/professor/')){
  const session=sessaoObrigatoria('professor');
+ initRepresentativeAvatars(session.usuario.id);
  const css=document.createElement('style');css.textContent=`
  .sidebar{scrollbar-width:thin;scrollbar-color:#ad8fc7 #f6effa}.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:#ad8fc7;border-radius:8px}
  #teacherTools .teacher-profile.has-teacher-avatar,#teacherTools #teacherProfilePanel .teacher-person-avatar.has-teacher-avatar{background-image:var(--teacher-avatar-sheet);background-size:400% 200%;background-position:var(--teacher-avatar-position);background-repeat:no-repeat;color:transparent}

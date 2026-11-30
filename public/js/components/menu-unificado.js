@@ -1,3 +1,8 @@
+/* Tutorial do aluno carregado à parte; a navegação do professor é preservada. */
+if(location.pathname.includes('/aluno/')){
+ const tutorialURL=new URL('./aluno-tutorial.js',document.currentScript.src);
+ import(tutorialURL.href).catch(()=>{/* A navegação continua disponível se a ajuda falhar ao carregar. */});
+}
 /* AstroLearn: navegação compartilhada. Não consulta nem modifica dados da conta. */
 (() => {
   'use strict';

@@ -4,7 +4,7 @@ import {normalizeQuestions,publicationPayload} from './quizzes-modelo.js';
 const roomBase=room=>'/api/professor/salas/'+encodeURIComponent(room);
 export const publicationEnabled=true;
 export async function generateQuiz(request){
- try{return normalizeQuestions((await api('/api/professor/gemini/gerar-quiz','POST',request,{tempoLimiteMs:45000}))?.perguntas);}
+ try{return normalizeQuestions((await api('/api/professor/gemini/gerar-quiz','POST',request,{tempoLimiteMs:90000}))?.perguntas);}
  catch(e){if(e.status===503||/503|high demand|UNAVAILABLE/i.test(e.message))throw Error('A IA está muito ocupada agora. Seu tema foi mantido. Aguarde um pouco e tente novamente, ou continue criando manualmente.');throw e;}
 }
 export async function publishQuiz(room,draft){
